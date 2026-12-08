@@ -1,0 +1,33 @@
+
+{% extends 'movies/base.html' %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 class="mb-4">
+        {% if form.instance.pk %}
+            Edit Movie ✏️
+        {% else %}
+            Add New Movie 🎬
+        {% endif %}
+    </h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Save Movie
+        </button>
+
+        <a href="{% url 'movie_list' %}" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
